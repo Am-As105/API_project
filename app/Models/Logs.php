@@ -6,5 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Logs extends Model
 {
-    //
+    protected $fillable = [
+        'habit_id',
+        'completed_at',
+        'note'
+    ];
 }
