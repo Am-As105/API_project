@@ -12,8 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('logs', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+          $table->id();
+
+          $table->foreignId('habit_id')->constrained()->onDelete('cascade');
+    $table->date('completed_at');
+    $table->text('note')->nullable();
+    $table->timestamps();
         });
     }
 
